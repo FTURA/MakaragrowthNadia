@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\PortfolioReviewController;
 use App\Models\PortfolioItem;
 use App\Http\Controllers\OpportunityController;
 use App\Http\Controllers\PartnerHubController;
+use App\Http\Controllers\ForumController;
+use App\Http\Controllers\MentorshipController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -28,6 +30,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/portfolio/tambah', [PortfolioController::class, 'create'])->name('portfolio.create');
     Route::post('/portfolio', [PortfolioController::class, 'store'])->name('portfolio.store');
     Route::delete('/portfolio/{item}', [PortfolioController::class, 'destroy'])->name('portfolio.destroy');
+    Route::get('/komunitas', [ForumController::class, 'index'])->name('forum.index');
+    Route::post('/komunitas', [ForumController::class, 'store'])->name('forum.store');
+    Route::get('/komunitas/{thread}', [ForumController::class, 'show'])->name('forum.show');
+    Route::post('/komunitas/{thread}/balas', [ForumController::class, 'reply'])->name('forum.reply');
 });
 
 // Khusus admin
@@ -63,6 +69,15 @@ Route::prefix('mitra')->name('partner.')->middleware(['auth', 'role:perusahaan|a
     Route::post('/peluang', [PartnerHubController::class, 'storeOpportunity'])->name('opportunities.store');
     Route::get('/lamaran', [PartnerHubController::class, 'applications'])->name('applications');
     Route::patch('/lamaran/{application}', [PartnerHubController::class, 'updateApplicationStatus'])->name('applications.update');
+});
+
+Route::get('/mentor', [MentorshipController::class, 'index'])->name('mentors.index');
+Route::post('/mentor/{mentor}/booking', [MentorshipController::class, 'book'])->name('mentors.book');
+Route::patch('/mentor/sesi/{session}', [MentorshipController::class, 'updateSession'])->name('mentors.sessions.update');
+
+Route::middleware('role:mentor|admin')->group(function () {
+    Route::get('/mentor/profil', [MentorshipController::class, 'editProfile'])->name('mentors.profile.edit');
+    Route::put('/mentor/profil', [MentorshipController::class, 'updateProfile'])->name('mentors.profile.update');
 });
 
 require __DIR__.'/auth.php';

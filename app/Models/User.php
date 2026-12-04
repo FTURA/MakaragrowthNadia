@@ -47,4 +47,8 @@ class User extends Authenticatable
      {
          return $this->hasMany(PortfolioItem::class); 
          }
+    public function mentorProfile()
+        {
+        return $this->hasOne(MentorProfile::class);
+    }
 }

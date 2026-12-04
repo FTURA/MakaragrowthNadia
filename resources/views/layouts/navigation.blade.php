@@ -12,6 +12,14 @@
 
                 <!-- Navigation Links (Desktop) -->
                 <div class="hidden space-x-6 sm:-my-px sm:ms-8 sm:flex">
+                    <x-nav-link :href="route('mentors.index')" :active="request()->routeIs('mentors.*')">
+                        Mentor Alumni
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('forum.index')" :active="request()->routeIs('forum.*')">
+                        Forum
+                    </x-nav-link>
+
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         Makara Nexus
                     </x-nav-link>
