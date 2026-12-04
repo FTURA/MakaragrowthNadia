@@ -16,6 +16,10 @@
                         Mentor Alumni
                     </x-nav-link>
 
+                    <x-nav-link :href="route('growth.index')" :active="request()->routeIs('growth.*')">
+                          Growth+
+                    </x-nav-link>
+
                     <x-nav-link :href="route('forum.index')" :active="request()->routeIs('forum.*')">
                         Forum
                     </x-nav-link>

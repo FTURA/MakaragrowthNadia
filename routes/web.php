@@ -11,6 +11,7 @@ use App\Http\Controllers\OpportunityController;
 use App\Http\Controllers\PartnerHubController;
 use App\Http\Controllers\ForumController;
 use App\Http\Controllers\MentorshipController;
+use App\Http\Controllers\GrowthPlusController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -34,6 +35,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/komunitas', [ForumController::class, 'store'])->name('forum.store');
     Route::get('/komunitas/{thread}', [ForumController::class, 'show'])->name('forum.show');
     Route::post('/komunitas/{thread}/balas', [ForumController::class, 'reply'])->name('forum.reply');
+    Route::get('/growth-plus', [GrowthPlusController::class, 'index'])->name('growth.index');
+    Route::post('/growth-plus/upgrade', [GrowthPlusController::class, 'upgrade'])->name('growth.upgrade');
+    Route::post('/growth-plus/tukar', [GrowthPlusController::class, 'redeem'])->name('growth.redeem');
 });
 
 // Khusus admin
