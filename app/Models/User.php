@@ -9,13 +9,15 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
+
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+   /** @use HasFactory<UserFactory> */
+    use HasFactory, Notifiable, HasRoles;
 
     /**
      * Get the attributes that should be cast.
@@ -29,4 +31,20 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function profile()  
+    {
+         return $this->hasOne(Profile::class); 
+    }
+    public function badges() 
+    { 
+        return $this->belongsToMany(Badge::class)->withPivot('earned_at'); 
+    }
+    public function pointTransactions() 
+    { 
+        return $this->hasMany(PointTransaction::class); 
+        }
+    public function portfolioItems()
+     {
+         return $this->hasMany(PortfolioItem::class); 
+         }
 }
