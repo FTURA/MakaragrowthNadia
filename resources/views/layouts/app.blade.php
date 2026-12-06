@@ -133,15 +133,38 @@
                             <span>Profile</span>
                         </a>
 
-                        @role('admin')
-                            <a href="{{ route('admin.portfolio.index') }}"
-                               class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.portfolio.*') ? 'bg-gradient-to-r from-[#FDE047] to-[#FACC15] text-gray-900 font-bold' : 'text-gray-600 hover:bg-gray-50' }}">
-                                <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                                </svg>
-                                <span>Verifikasi Admin</span>
-                            </a>
-                        @endrole
+                      @role('admin')
+    <div class="pt-3 mt-3 border-t border-gray-100 space-y-1">
+        <p class="px-3.5 text-[10px] font-bold uppercase tracking-wider text-gray-400">Panel Admin</p>
+
+        {{-- Verifikasi Portofolio --}}
+        <a href="{{ route('admin.portfolio.index') }}"
+           class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.portfolio.*') ? 'bg-gradient-to-r from-[#FDE047] to-[#FACC15] text-gray-900 font-bold' : 'text-gray-600 hover:bg-gray-50' }}">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            <span>Verifikasi Admin</span>
+        </a>
+
+        {{-- Buat Opportunity (Admin & Mitra) --}}
+        <a href="{{ route('partner.opportunities.create') }}"
+           class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('partner.opportunities.*') ? 'bg-gradient-to-r from-[#FDE047] to-[#FACC15] text-gray-900 font-bold' : 'text-gray-600 hover:bg-gray-50' }}">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span>Buat Opportunity</span>
+        </a>
+
+        {{-- Tambah Mentor Baru --}}
+        <a href="{{ route('admin.mentors.create') }}"
+           class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.mentors.*') ? 'bg-gradient-to-r from-[#FDE047] to-[#FACC15] text-gray-900 font-bold' : 'text-gray-600 hover:bg-gray-50' }}">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+            </svg>
+            <span>Tambah Mentor</span>
+        </a>
+    </div>
+@endrole
                     </nav>
                 </div>
 

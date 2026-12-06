@@ -6,9 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class MentorProfile extends Model
 {
-    protected $fillable = [
-        'user_id', 'current_role', 'company', 'alumni_batch', 'expertise', 'bio', 'is_available',
-    ];
+   protected $fillable = [
+    'user_id',
+    'alumni_batch',
+    'current_role',
+    'company',
+    'expertise',
+    'bio',
+];
 
     protected $casts = [
         'is_available' => 'boolean',

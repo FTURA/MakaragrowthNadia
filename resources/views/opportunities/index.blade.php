@@ -2,9 +2,19 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h2 class="text-xl font-semibold">Opportunity Hub & Katalog Kesempatan</h2>
-            <a href="{{ route('applications.index') }}" class="text-sm font-medium text-blue-700 underline">
-                Riwayat Lamaran Saya →
-            </a>
+
+            <div class="flex items-center gap-4">
+                @hasanyrole('perusahaan|admin')
+                    <a href="{{ route('partner.opportunities.create') }}"
+                       class="rounded-md bg-blue-950 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-900 shadow-xs transition">
+                        + Buat Opportunity
+                    </a>
+                @endhasanyrole
+
+                <a href="{{ route('applications.index') }}" class="text-sm font-medium text-blue-700 underline">
+                    Riwayat Lamaran Saya →
+                </a>
+            </div>
         </div>
     </x-slot>
 
@@ -69,6 +79,7 @@
                     </div>
                 @endforelse
             </div>
+
         </div>
     </div>
 </x-app-layout>

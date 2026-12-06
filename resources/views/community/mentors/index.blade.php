@@ -3,6 +3,12 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
             <h2 class="text-xl font-semibold">Pencocokan Mentor Alumni (ILUNI UI)</h2>
             <div class="flex items-center gap-2">
+                @role('admin')
+                    <a href="{{ route('admin.mentors.create') }}"
+                       class="rounded-md bg-[#FACC15] px-3.5 py-2 text-xs font-bold text-gray-900 hover:brightness-95 shadow-xs transition">
+                        + Tambah Mentor
+                    </a>
+                @endrole
                 <a href="{{ route('forum.index') }}"
                    class="rounded-md border border-gray-300 bg-white px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50">
                     Forum Diskusi
